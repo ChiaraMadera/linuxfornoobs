@@ -1,65 +1,103 @@
-# 🐧 Linux For Noobs
+# Linux For Noobs
 
-Landing page informativa y educativa pensada para desmitificar Linux: presentarlo como una alternativa real, moderna y accesible para cualquier persona, no solo para "expertos" o programadores.
+Landing page informativa y educativa pensada para desmitificar Linux y presentarlo como una alternativa moderna, accesible y real para personas que vienen de Windows o macOS.
 
-🔗 **Sitio publicado:** https://linuxfornoobs.netlify.app/
-🎨 **Diseño en Figma:** https://www.figma.com/design/uxqW0Gxd5WBv88C6FgvI9E/Linux-For-Noobs
+[Sitio en producción](https://linuxfornoobs.netlify.app/) · [Diseño en Figma](https://www.figma.com/design/uxqW0Gxd5WBv88C6FgvI9E/Linux-For-Noobs)
 
 ---
 
-## 🧭 Proceso de trabajo
+## Vista previa
 
-Este proyecto se desarrolló como ejercicio obligatorio de **Mujeres Programando Futuro** (Fundación Mediapila). No partió de una plantilla ni de una idea genérica: siguió un proceso real de desarrollo con un cliente ficticio (una persona real, tomada como cliente para el ejercicio).
+| Escritorio (1440×900) | Móvil (390×844) |
+| :---: | :---: |
+| ![Vista de escritorio de Linux For Noobs](./docs/preview-desktop.png) | <img src="./docs/preview-mobile.png" alt="Vista móvil de Linux For Noobs" width="240" /> |
 
-1. **Relevamiento** — conversación con la persona "cliente" para entender qué necesitaba comunicar, a quién iba dirigida la web y qué problema buscaba resolver. Esa conversación quedó documentada (preguntas, respuestas y síntesis) antes de tocar el diseño.
-2. **Diseño en Figma** — el diseño respondió directamente a lo relevado: estructura, contenido y jerarquía pensados para el público real (principiantes curiosos por Linux), no genéricos.
-3. **Desarrollo** — el código respeta el diseño aprobado, priorizando coherencia entre lo diseñado y lo construido por sobre la perfección técnica.
-4. **Publicación** — el sitio se subió a Netlify de forma autónoma, investigando el proceso de deploy sin guía paso a paso.
+---
 
-## 🎯 Propósito
+## Acerca del proyecto
 
-El sitio está dirigido a usuarios principiantes y a personas que vienen de Windows/macOS con curiosidad por el software libre, pero que sienten que Linux "es solo para expertos". La idea es que quien la visite entienda qué es Linux, vea sus ventajas y se anime a explorar por su cuenta qué distribución instalar.
+Este proyecto nació como ejercicio obligatorio de **Mujeres Programando Futuro** (Fundación Mediapila), siguiendo un proceso completo de desarrollo a partir de un relevamiento con un cliente real:
 
-Es una guía de referencia estática (una sola página), sin formularios ni backend.
+1. **Relevamiento:** entrevista inicial para definir audiencia, mensaje principal y dudas frecuentes de principiantes.
+2. **Diseño en Figma:** arquitectura de información, identidad visual y jerarquía adaptadas al público objetivo.
+3. **Implementación y evolución:** desarrollado originalmente en HTML/CSS con Bootstrap 5 y migrado posteriormente a **React, TypeScript y Tailwind CSS v4**, incorporando mejoras de accesibilidad (WCAG AA/AAA) y ritmo visual alternado oscuro/claro.
+4. **Despliegue:** publicación continua en Netlify como sitio estático.
 
-## 📐 Secciones
+## Secciones
 
-* **Inicio (Hero)** — presentación principal
-* **Definición** — qué es Linux, el kernel y GNU/Linux
-* **¿Por qué Linux?** — ventajas frente a otros sistemas operativos
-* **Distribuciones** — Ubuntu, Fedora, Linux Mint, Zorin, entre otras
-* **Entornos de Escritorio (D.E)** — GNOME, XFCE, KDE
-* **Aprender Más** — video y recursos para seguir investigando
+| Sección | Contenido |
+| :--- | :--- |
+| **Inicio (Hero)** | Propuesta de valor principal y acceso directo al recorrido. |
+| **Definición** | Qué es Linux, el rol del kernel y la diferencia con GNU/Linux. |
+| **¿Por qué Linux?** | Cuatro pilares clave: software libre, seguridad, personalización y rendimiento. |
+| **Distribuciones** | Comparativa introductoria de Ubuntu, Linux Mint, Fedora y ZorinOS con enlaces oficiales. |
+| **Entornos de Escritorio** | Resumen visual y funcional de GNOME, KDE Plasma y XFCE. |
+| **Aprender Más** | Recurso audiovisual introductorio embebido con carga diferida (`loading="lazy"`). |
 
-## 🛠️ Tecnologías
+## Stack y decisiones técnicas
 
-* HTML5 y CSS3
-* Bootstrap 5 y Bootstrap Icons
-* Tipografías [JetBrains Mono](https://www.jetbrains.com/lp/mono/) (títulos, look técnico) e [Inter](https://fonts.google.com/specimen/Inter) (texto de lectura larga)
-* Sin JavaScript ni backend — sitio 100% estático
+- **React 19 + TypeScript:** componentes modulares desacoplados del contenido (`src/data/content.ts`).
+- **Vite 6 + Tailwind CSS v4:** bundling rápido y sistema de tokens CSS mediante `@theme` (`src/index.css`).
+- **Lucide React:** iconografía SVG liviana con tree-shaking.
+- **Vitest + React Testing Library:** pruebas unitarias y de accesibilidad sobre jerarquía de encabezados, menú móvil y enlaces externos.
+- **Accesibilidad:** contraste WCAG AA/AAA en superficies oscuras y claras, enlace para saltar al contenido principal, navegación semántica única con cierre por `Escape`, nombres accesibles desambiguados en enlaces externos y soporte para `prefers-reduced-motion`.
 
-## 🎨 Diseño
-
-Estética moderna y técnico-minimalista, inspirada en sitios de documentación como Tailwind CSS o las landing pages de Vercel: tipografía técnica y colores vibrantes sobre fondos limpios.
-
-* **Colores:** Naranja `#F09400`, Negro y Blanco
-* **Estilo:** limpio, ordenado, con guiños a la estética del software (código, tipografía monoespaciada)
-
-## 📁 Estructura del proyecto
+## Estructura del proyecto
 
 ```text
-Linux-For-Noobs/
-├── index.html          # Estructura de la página (todas las secciones)
-├── styles.css          # Estilos personalizados
-├── icons/               # Logos oficiales (Tux, Ubuntu, Fedora, Mint, Zorin, GNOME, XFCE, KDE)
-└── imagenes/            # Imágenes propias del sitio (Tux, Linus Torvalds)
+linuxfornoobs/
+├── docs/                        # Capturas de vista previa para documentación
+├── public/
+│   ├── icons/                   # Logos SVG (Tux, distros y entornos de escritorio)
+│   └── imagenes/                # Recursos gráficos propios (Tux y Linus Torvalds)
+├── src/
+│   ├── components/              # Componentes de sección (Navbar, Hero, Definition, etc.)
+│   ├── data/content.ts          # Datos tipados de navegación y tarjetas
+│   ├── test/setup.ts            # Configuración de Vitest y Testing Library
+│   ├── App.tsx                  # Composición principal de la landing
+│   ├── App.test.tsx             # Pruebas de renderizado y accesibilidad
+│   ├── index.css                # Tokens de tema y estilos base con Tailwind v4
+│   └── main.tsx                 # Punto de entrada de React
+├── index.html                   # Documento base de Vite
+├── netlify.toml                 # Configuración de build y publicación en Netlify
+├── package.json                 # Dependencias y scripts
+├── pnpm-workspace.yaml          # Política de build scripts de pnpm
+└── vite.config.ts               # Configuración de Vite, Tailwind y Vitest
 ```
 
-## ⚡ Cómo verlo localmente
+## Desarrollo local
 
-No requiere instalación ni dependencias — es HTML y CSS puro.
+### Requisitos previos
 
-1. Cloná o descargá el repositorio
-2. Abrí `index.html` directamente en el navegador
+- [Node.js](https://nodejs.org/) (v20 o superior recomendado)
+- [pnpm](https://pnpm.io/)
 
-o, si preferís evitar restricciones de CORS al cargar los estilos, usá una extensión como **Live Server** en VS Code.
+### Instalación y ejecución
+
+```bash
+# Clonar el repositorio
+git clone https://github.com/ChiaraMadera/linuxfornoobs.git
+cd linuxfornoobs
+
+# Instalar dependencias
+pnpm install
+
+# Iniciar el servidor de desarrollo
+pnpm dev
+```
+
+### Scripts disponibles
+
+| Comando | Descripción |
+| :--- | :--- |
+| `pnpm dev` | Inicia el servidor de desarrollo con HMR. |
+| `pnpm build` | Ejecuta validación de tipos (`tsc -b`) y genera el bundle en `dist/`. |
+| `pnpm preview` | Sirve localmente el build de producción generado en `dist/`. |
+| `pnpm test` | Ejecuta la suite de pruebas con Vitest. |
+
+## Despliegue
+
+El repositorio incluye [`netlify.toml`](./netlify.toml) configurado para compilar y publicar automáticamente:
+
+- **Comando de build:** `pnpm build`
+- **Directorio de publicación:** `dist`

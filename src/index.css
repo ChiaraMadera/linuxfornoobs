@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand & Accessible Surface Palette (WCAG AA/AAA verified) */
+  --color-linux-orange: #F09400;
+  --color-linux-orange-hover: #D98200;
+  --color-linux-orange-text: #B45309;
+  --color-linux-orange-soft: #FFF7EB;
+  --color-linux-void: #0B0D10;
+  --color-linux-ink: #111315;
+  --color-linux-surface: #181B20;
+  --color-linux-white: #FFFFFF;
+  --color-linux-paper: #F5F5F2;
+  --color-linux-border: #E5E5DF;
+  --color-text-dark: #18181B;
+  --color-text-muted: #52525B;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-text-dark);
+    line-height: 1.65;
+    background-color: var(--color-linux-void);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :where(a:any-link, button):focus-visible {
+    outline: 3px solid var(--color-linux-orange);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+.bg-tech-grid-dark {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
