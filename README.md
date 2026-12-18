@@ -2,7 +2,7 @@
 
 Landing page informativa y educativa pensada para desmitificar Linux y presentarlo como una alternativa moderna, accesible y real para personas que vienen de Windows o macOS.
 
-[Sitio en producción](https://beautiful-dolphin-ddebb7.netlify.app/) · [Diseño en Figma](https://www.figma.com/design/uxqW0Gxd5WBv88C6FgvI9E/Linux-For-Noobs)
+[Sitio en producción](https://linuxfornoobs.netlify.app/) · [Diseño en Figma](https://www.figma.com/design/uxqW0Gxd5WBv88C6FgvI9E/Linux-For-Noobs)
 
 ---
 
